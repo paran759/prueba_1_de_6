@@ -1,0 +1,47 @@
+<div>
+    <h1>Formulario de Contero de Reciclaje</h1>
+
+    <label for="">Nombre del producto reutilizable</label>
+    <input type="text" ({ngModel})="nombre" required><br>
+
+    <label for="">Peso del reciclaje</label>
+    <input type="number" name="" id="" ({ngModel})="peso"><br>
+
+    <label for="">Tipo de material</label>
+    <select name="" id="" ({ngModel})="tipo" required>
+        <option value="NN"></option>
+        <option value="documentos">1. Papel</option>
+        <option value="electronica">2. Plastico</option>
+        <option value="ropa">3. Carton</option>
+        <option value="hogar">4. Metal</option>
+    </select><br>
+
+    <button (onclick)="validador()">verificar</button>
+    @if (nombre === "") {
+        <p>Por favor digite su nombre para continuar </p>
+    }@else if (peso <= 0) {
+        <p>Dato de peso invalido. Intente denuevo</p>
+    }@else if (tipo === "NN") {
+        <p>Por favor selecione un tipo de envio</p>
+    }@else if (datoCorrecto === true) {
+        <button (onclick)="validador()" disabled>verificar</button>
+        <button (click)="registrarDesechos()">Registrar</button>
+    }
+
+    @for (fact of material; track material) {
+        <p>Nombre del responsable: {{nombre}}</p>
+        <p>Peso del reciclaje: {{peso}} kg</p>
+        @if (peso >= 5) {
+            <p>Entrega grande</p>
+        }@else if (peso < 5) {
+            <p>Entrega pequeña</p>
+        }
+        <p>Tipo de material: {{tipo}}</p>
+        
+        <button (onclick)="eliminarReciclaje(id)">Eliminar</button>
+    }
+    @empty{
+        <p>No hay registros disponibles</p>
+    }
+
+</div>
